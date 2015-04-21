@@ -1,8 +1,7 @@
-# API
-* [Subcribers](https://github.com/OpenToolbox/MuLetter/wiki/api/#subscribers)
-* [Posts](https://github.com/OpenToolbox/MuLetter/wiki/api/#posts)
-* [Signin](https://github.com/OpenToolbox/MuLetter/wiki/api/#signin)
-* [Settings](https://github.com/OpenToolbox/MuLetter/wiki/api/#settings)
+* [/Subcribers](https://github.com/OpenToolbox/MuLetter/wiki/api/#subscribers)
+* [/Posts](https://github.com/OpenToolbox/MuLetter/wiki/api/#posts)
+* [/Signin](https://github.com/OpenToolbox/MuLetter/wiki/api/#signin)
+* [/Settings](https://github.com/OpenToolbox/MuLetter/wiki/api/#settings)
 
 <a name="subscribers" id="subscribers"></a>
 ## /subscribers
