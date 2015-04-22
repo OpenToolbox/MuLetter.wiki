@@ -1,8 +1,3 @@
-* [/Subcribers](#subscribers)
-* [/Posts](#posts)
-* [/Signin](#signin)
-* [/Settings](#settings)
-
 <a name="subscribers" id="subscribers"></a>
 ## /subscribers
 
