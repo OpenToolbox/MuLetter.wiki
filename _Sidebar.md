@@ -1,8 +1,8 @@
-### [API](https://github.com/OpenToolbox/MuLetter/wiki/API/)
-[/Subcribers](https://github.com/OpenToolbox/MuLetter/wiki/API/#subscribers)
+### [API](API/)
+[/Subcribers](API#subscribers)
 
-[/Posts](https://github.com/OpenToolbox/MuLetter/wiki/API/#posts)
+[/Posts](API#posts)
 
-[/Signin](https://github.com/OpenToolbox/MuLetter/wiki/API/#signin)
+[/Signin](API#signin)
 
-[/Settings](https://github.com/OpenToolbox/MuLetter/wiki/API/#settings)
+[/Settings](API#settings)
