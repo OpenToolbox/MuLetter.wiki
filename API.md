@@ -1,8 +1,7 @@
 <a name="subscribers" id="subscribers"></a>
-## /subscribers
+### subscribers
 
-### Public
-- **Add a subscriber**
+**Add a subscriber**
 
   *Request*
 
