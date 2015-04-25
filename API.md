@@ -1,48 +1,105 @@
-<a name="subscribers" id="subscribers"></a>
-### subscribers
+## Public Requests - JSON REST
+### Add a subscriber
 
-**Add a subscriber**
+**Request**
 
-  *Request*
+    POST  /subscribers/someone@domain.com
 
-      POST  /subscribers/me@domain.com
+**Errors**
 
-  *Errors*
+**409** Already exists
 
-  - **409** Already exists
+### Sign Up / Log In Step 1 - Email
 
-### Admin
-- **Get the susbscribers list from *i* to *i+10*, the newest to the oldest**
+**Request**
 
-  if the parameter **i** is empty, it will be set to *0* by default
+    GET /signin/me@domain.com
 
-  *Request*
+**Errors**
 
-      GET /subscribers/i
+**409** Already signed in
 
-  *Return*
+### Sign Up / Log In Step 2 - Password
 
-      {
+**Request**
+
+    POST  /signin
+
+**Parameters**
+
+    {
+      "email": me@domain.com,
+      "pwd": password
+    }
+
+
+**Return**
+
+    {
+      "data": {
+        "session": {
+          "id": hash
+          "expires": timeExpirationDate
+        }
+      }
+    }
+
+
+**Errors**
+
+**409** Wrong email or password
+
+
+
+## Auth Requests - JSON WebSockets
+
+### Get susbscribers
+From **i** to **i+10**, the newest to the oldest. If the parameter **i** is empty, it will be set to **0** by default.
+
+**Request**
+
+    GET /subscribers/i
+
+To search a specific email, **i** is required
+
+    GET /subscribers/subscriber@domain.com/i
+
+**Return**
+
+    {
           "data": [
             "kim@gmail.com",
             "sam@outlook.com",
             "seif785@yahoo.com",
             ...
           ]
-      }
+    }
 
+### Export the susbscribers list
 
+**Request**
 
-- **Insert new subscribers**
+    GET /subscribers/export
 
-  *Request*
+**Return**
+
+subscribers.txt
+
+    kim@gmail.com
+    sam@outlook.com
+    seif785@yahoo.com
+    ...
+
+### Insert new subscribers
+
+**Request**
 
       POST /subscribers/
 
-  *Parameters*
+**Parameters**
 
       {
-        "data" : [
+        "subscribers" : [
           "kim@gmail.com",
           "sam@outlook.com",
           "seif785@yahoo.com",
@@ -51,12 +108,32 @@
       }
 
 
-- **Delete a subscriber**
+### Delete a subscriber
 
-  *Request*
+**Request**
 
-        DELETE /subscribers/subscriber@domain.com
+      DELETE /subscribers/subscriber@domain.com
 
-  *Errors*
+**Errors**
 
-    - **409** Does not exist
+**409** Does not exist
+
+
+## Errors
+**Return**
+
+    {
+      "statusCode": statusCode, // Only for JSON WebSockets
+      "data": {
+        "code": CodeError,
+        "message": message
+      }
+    }
+
+**StatusCode / Code**
+
+**401** UnauthorizedError
+
+**404** NotFoundError
+
+**409** ConflictError
