@@ -53,7 +53,7 @@
 
 ## Auth Requests - JSON WebSockets
 
-### Get susbscribers
+### Get subscribers
 From **i** to **i+10**, the newest to the oldest. If the parameter **i** is empty, it will be set to **0** by default.
 
 **Request**
@@ -67,15 +67,15 @@ To search a specific email, **i** is required
 **Return**
 
     {
-          "data": [
-            "kim@gmail.com",
-            "sam@outlook.com",
-            "seif785@yahoo.com",
-            ...
-          ]
+		"data": [
+			"kim@gmail.com",
+			"sam@outlook.com",
+			"seif785@yahoo.com",
+			...
+		]
     }
 
-### Export the susbscribers list
+### Export the subscribers list
 
 **Request**
 
@@ -94,25 +94,25 @@ subscribers.txt
 
 **Request**
 
-      POST /subscribers/
+	POST /subscribers/
 
 **Parameters**
 
-      {
-        "subscribers" : [
-          "kim@gmail.com",
-          "sam@outlook.com",
-          "seif785@yahoo.com",
-          ...
-        ]
-      }
+	{
+		"subscribers" : [
+		  "kim@gmail.com",
+		  "sam@outlook.com",
+		  "seif785@yahoo.com",
+		  ...
+		]
+	}
 
 
 ### Delete a subscriber
 
 **Request**
 
-      DELETE /subscribers/subscriber@domain.com
+	DELETE /subscribers/subscriber@domain.com
 
 **Errors**
 
