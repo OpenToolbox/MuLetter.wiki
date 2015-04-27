@@ -3,7 +3,13 @@
 
 **Request**
 
-    POST  /subscribers/someone@domain.com
+    POST  /subscribers
+
+**Parameters**
+
+    {
+      "email": "user@domail.com"
+    }
 
 **Errors**
 
@@ -13,7 +19,7 @@
 
 **Request**
 
-    GET /signin/me@domain.com
+    GET /signin/:email
 
 **Errors**
 
@@ -47,32 +53,31 @@
 
 **Errors**
 
-**409** Wrong email or password
-
+**409** wrong email or password
 
 
 ## Auth Requests - JSON WebSockets
 
 ### Get subscribers
-From **i** to **i+10**, the newest to the oldest. If the parameter **i** is empty, it will be set to **0** by default.
+From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num** is empty, it will be set to **0** by default.
 
 **Request**
 
-    GET /subscribers/i
+    GET /subscribers/:num
 
-To search a specific email, **i** is required
+To search a specific **:email**
 
-    GET /subscribers/subscriber@domain.com/i
+    GET /subscribers/:email/:num
 
 **Return**
 
     {
-		"data": [
-			"kim@gmail.com",
-			"sam@outlook.com",
-			"seif785@yahoo.com",
-			...
-		]
+      "data": [
+        {"email": "kim@gmail.com"},
+        {"email": "sam@outlook.com"},
+        {"email": "seif785@yahoo.com"},
+        ...
+      ]
     }
 
 ### Export the subscribers list
@@ -83,40 +88,51 @@ To search a specific email, **i** is required
 
 **Return**
 
-subscribers.txt
-
-    kim@gmail.com
-    sam@outlook.com
-    seif785@yahoo.com
-    ...
+    {
+      "data": "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
+    }
 
 ### Insert new subscribers
 
 **Request**
 
-	POST /subscribers/
+      POST /subscribers
 
 **Parameters**
 
-	{
-		"subscribers" : [
-		  "kim@gmail.com",
-		  "sam@outlook.com",
-		  "seif785@yahoo.com",
-		  ...
-		]
-	}
+    {
+      "subscribers":  "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
+    }
+
+
+### Delete all subscribers
+
+**Request**
+
+    DELETE /subscribers/all
+
+**Return**
+
+    {
+      "data": numberDeleted
+    }
 
 
 ### Delete a subscriber
 
 **Request**
 
-	DELETE /subscribers/subscriber@domain.com
+    DELETE /subscribers
+
+**Parameters**
+
+    {
+      "email": "user@domail.com"
+    }
 
 **Errors**
 
-**409** Does not exist
+**409** does not exist
 
 
 ## Errors
