@@ -4,7 +4,7 @@
 
 ## µLetter 0.2 
 ### 2015.10
-* µLetter-client : implements [Mithril framework](https://github.com/lhorie/mithril.js), [Skeleton CSS](https://github.com/dhg/Skeleton), Markdown, WebNotifications, File/FileReader and WebSockets JS API
+* µLetter-client : implements [Mithril framework](https://github.com/lhorie/mithril.js), Bootstrap, Markdown, WebNotifications, File/FileReader and WebSockets JS API
 * update manager
 * web app (https://github.com/opentoolbox/muletter)
 
