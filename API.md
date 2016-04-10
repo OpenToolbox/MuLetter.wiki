@@ -1,4 +1,4 @@
-## Public Requests
+## Public
 ### Add a subscriber
 
 **Request**
@@ -15,45 +15,35 @@
 
 **409** Already exists
 
-### Sign Up / Log In Step 1 - Email
+### Init key
 
 **Request**
 
-    GET /signin/:email
+    GET /init
 
 **Errors**
 
-**409** Already signed in
-
-### Sign Up / Log In Step 2 - Password
-
-**Request**
-
-    POST  /signin
-
-**Parameters**
-
-    {
-      "email": me@domain.com,
-      "pwd": password
-    }
+**409** Already initialized
 
 
 **Return**
 
     {
       "data": {
-        "session": {
-          "id": hash
-          "expires": timeExpirationDate
-        }
+        "key": "generated_key"
       }
     }
 
+### Re-Init key
+The new key will be sent to the **:email** (encoded with encodeURIComponent) if it matches with the rescue email
+
+**Request**
+
+    GET /init/:email
 
 **Errors**
 
-**409** wrong email or password
+**409** Email does not match
 
 
 ### Get posts
@@ -80,26 +70,11 @@ From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num*
 
 
 
-## Auth Requests
+## Signed
 
-### Authentication on 8000 port
+### Required key for each request signed encoded with encodeURIComponent
 
-**Parameters**
-
-    {
-      "session": {
-        "id": hash
-      }
-    }
-
-### JSON subject type for requests
-
-    {
-      "method": "GET",
-      "url": "/subcribers",
-      "body": parameters  
-    }
-
+    /path/to?key=mykey
 
 ### Get subscribers
 From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num** is empty, it will be set to **0** by default.
@@ -139,7 +114,7 @@ To search a specific **:email** encoded with encodeURIComponent
         }
     }
 
-### Insert new subscribers
+### Import new subscribers
 
 **Request**
 
