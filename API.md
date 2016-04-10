@@ -73,7 +73,7 @@ From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num*
 
 ## Signed
 
-### Required key for each request signed encoded with encodeURIComponent
+Required key for each request signed encoded with encodeURIComponent
 
     /path/to?key=mykey
 
