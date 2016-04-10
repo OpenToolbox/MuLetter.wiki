@@ -1,9 +1,9 @@
 ## Public
-### Add a subscriber
+### Add a new subscriber
 
 **Request**
 
-    POST  /subscribers
+    POST  /new
 
 **Parameters**
 
@@ -15,116 +15,40 @@
 
 **409** Already exists
 
-### Init key
-
-**Request**
-
-    GET /init
-
-**Errors**
-
-**409** Already initialized
-
-
-**Return**
-
-    {
-      "data": {
-        "key": "generated_key"
-      }
-    }
-
-### Re-Init key
-
-The new key will be sent to the **:email** (encoded with encodeURIComponent) if it matches with the rescue email
-
-**Request**
-
-    GET /init/:email
-
-**Errors**
-
-**409** Email does not match
-
-
-### Get posts
-From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num** is empty, it will be set to **0** by default.
-
-**Request**
-
-    GET /posts/:num
-
-**Return**
-
-    {
-      "data": {
-        "posts" : [
-          {
-            "subject": "My Subject",
-            "postDate": timePostDate,
-            "body": "lorem ipsum ...."
-          },
-          ...
-        ]
-      }
-    }
-
-
 
 ## Signed
 
-Required key for each request signed encoded with encodeURIComponent
-
-    /path/to?key=mykey
-
-### Get subscribers
-From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num** is empty, it will be set to **0** by default.
-
-**Request**
-
-    GET /subscribers/:num
-
-To search a specific **:email** encoded with encodeURIComponent
-
-    GET /subscribers/:email/:num
-
-**Return**
+Required key for each request signed, it must match with the key in config.js
 
     {
-      "data": {
-        "subscribers": [
-            {"email": "kim@gmail.com"},
-            {"email": "sam@outlook.com"},
-            {"email": "seif785@yahoo.com"},
-            ...
-          ]
-        }
+      "key": "mykey"
     }
+
 
 ### Export the subscribers list
 
 **Request**
 
-    GET /subscribers/export
+    POST /export
 
 **Return**
 
     {
-      "data": {
-        "subscribers": "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
-        }
+       "export": "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
     }
 
 ### Import new subscribers
 
+It will remove all subscribers older than the last export date
+
 **Request**
 
-      POST /subscribers
+      POST /import
 
 **Parameters**
 
     {
-      "subscribers":  "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
+      "import":  "kim@gmail.com\nsam@outlook.com\nseif785@yahoo.com\n..."
     }
 
 
@@ -132,243 +56,12 @@ To search a specific **:email** encoded with encodeURIComponent
 
 **Request**
 
-    DELETE /subscribers/all
+    POST /empty
 
 **Return**
 
     {
-      "data": {
-        "subscribers": numberDeleted
-      }
-    }
-
-
-### Delete a subscriber
-
-**Request**
-
-    DELETE /subscribers
-
-**Parameters**
-
-    {
-      "email": "user@domail.com"
-    }
-
-**Errors**
-
-**409** does not exist
-
-
-### Add a post-draft
-
-**Request**
-
-    POST /posts
-
-
-**Parameters**
-
-    {
-      "subject": "mailSubject",
-      "body": "htmlBody"
-    }
-
-
-**Return**
-
-    {
-      "data": {
-        "posts" : {
-          "_id": "postId",
-          "subject": "mailSubject",
-          "postDate": "0", // means it is a draft
-          "draftDate": "timeDraftDate",
-          "body": "htmlBody"
-        }
-      }
-    }
-
-
-### Send a post-draft / Create a post
-
-**Request**
-
-    PATCH /posts
-
-
-**Parameters**
-
-    {
-      "_id": "postId"
-    }
-
-
-**Return**
-
-Sending
-
-    {
-      "data": {
-        "posts" : {
-          "_id": "postId",
-          "subject": "mailSubject",
-          "postDate": 0, // means the post is being sent
-          "draftDate": "timeDraftDate",
-          "body": "htmlBody"
-        }
-      }
-    }
-
-
-Sent to any subscribers
-
-    {
-      "data": {
-        "posts" : {
-          "_id": "postId",
-          "subject": "mailSubject",
-          "postDate": "timePostDate", // means the draft has been sent
-          "draftDate": "timeDraftDate",
-          "body": "htmlBody"
-        }
-      }
-    }
-
-
-**Errors**
-
-**409** a post is being sent
-
-**409** does not exist or already sent
-
-**409** can't load subscribers list
-
-**409** can't load settings
-
-**409** can't lock post to send
-
-
-**Notifications**
-
-    {
-      "data": {
-        "notifications": {
-          "error": {"nodemailer"....}, // means this is a notification error
-          "posts": {
-            "_id": "id",
-            "subject": "subject"
-          },
-          "date": "timeDate",
-          "to": "emailTo"
-        }
-      }
-    }
-
-
-### Get posts and drafts
-From **:num** to **:num+10**, the newest to the oldest. If the parameter **:num** is empty, it will be set to **0** by default. It will also return the drafts at first.
-
-**Request**
-
-    GET /posts/:num
-
-To search a specific string **:string** encoded with encodeURIComponent.
-
-    GET /posts/:string/:num
-
-**Return**
-
-    {
-      "data": {
-        "posts":
-          [
-          {
-              "_id":"postId",
-              "subject": "mailSubject",
-              "postDate": "0", // means it is a draft
-              "draftDate": "timeDraftDate",
-              "body": "htmlBody"
-            },
-            {
-              "_id":"postId",
-              "subject": "mailSubject",
-              "postDate": "timePostDate", // means it is a post
-              "draftDate": "timeDraftDate",
-              "body": "htmlBody"
-              },
-            ...
-          ]
-        }
-    }
-
-### Delete all posts and drafts
-
-**Request**
-
-    DELETE /posts/all
-
-**Return**
-
-    {
-      "data": {
-        "posts" : numberDeleted
-      }
-    }
-
-
-### Delete a post or a draft
-
-**Request**
-
-    DELETE /posts
-
-**Parameters**
-
-    {
-      "_id":"id",
-    }
-
-**Errors**
-
-**409** does not exist
-
-
-### Get settings
-
-**Request**
-
-    GET /settings
-
-
-**Return**
-
-    {
-      "data": {
-        "settings": {
-          "from": {
-            "fullname": "Mu Letter",
-            "email": "me@domain.com"
-          }
-        }
-      }
-    }
-
-
-### Edit settings
-
-**Request**
-
-    POST /settings
-
-
-**Parameters**
-
-    {
-      "from": {
-        "fullname": "Mu Letter",
-        "email": "me@domain.com"
-      }
+      "deleted": numberDeleted
     }
 
 
