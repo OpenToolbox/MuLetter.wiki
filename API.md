@@ -35,6 +35,7 @@
     }
 
 ### Re-Init key
+
 The new key will be sent to the **:email** (encoded with encodeURIComponent) if it matches with the rescue email
 
 **Request**
