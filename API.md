@@ -1,4 +1,4 @@
-## Public Requests - JSON REST
+## Public Requests
 ### Add a subscriber
 
 **Request**
